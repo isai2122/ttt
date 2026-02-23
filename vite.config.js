@@ -6,7 +6,12 @@ export default defineConfig({
     host: true,  // Listen on all addresses
     port: 3000,
     strictPort: false,
-    allowedHosts: 'all',  // Allow all hosts
+    allowedHosts: [
+      'multi-device-sync-5.preview.emergentagent.com',
+      'multi-device-sync-5.cluster-0.preview.emergentcf.cloud',
+      'localhost',
+      '127.0.0.1'
+    ],
     hmr: {
       protocol: 'wss',
       clientPort: 443
