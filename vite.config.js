@@ -3,12 +3,11 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   // Configuración para desarrollo
   server: {
-    host: '0.0.0.0',
+    host: true,  // Listen on all addresses
     port: 3000,
     strictPort: false,
     hmr: {
       protocol: 'wss',
-      host: 'multi-device-sync-5.preview.emergentagent.com',
       clientPort: 443
     },
     proxy: {
