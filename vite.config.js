@@ -6,6 +6,7 @@ export default defineConfig({
     host: true,  // Listen on all addresses
     port: 3000,
     strictPort: false,
+    allowedHosts: 'all',  // Allow all hosts
     hmr: {
       protocol: 'wss',
       clientPort: 443
