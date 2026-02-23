@@ -1,11 +1,11 @@
 import { renderPublishView } from './PublishView.js';
 
 export async function renderNews(container, posts = null) {
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+  const apiUrl = '/api';  // Use relative API path
   let allPosts = [];
   if (!posts) {
     try {
-      const response = await fetch(`${apiUrl}/api/posts`);
+      const response = await fetch(`${apiUrl}/posts`);
       if (response.ok) {
         allPosts = await response.json();
       } else {
