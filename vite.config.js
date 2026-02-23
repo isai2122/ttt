@@ -4,10 +4,14 @@ export default defineConfig({
   // Configuración para desarrollo
   server: {
     host: '0.0.0.0',
-    port: 3001,
+    port: 3000,
     strictPort: false,
-    hmr: {
-      port: 3002
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8001',
+        changeOrigin: true,
+        secure: false,
+      }
     }
   },
   
@@ -50,5 +54,13 @@ export default defineConfig({
   // Configuración para compatibilidad con navegadores
   esbuild: {
     target: 'es2018'
+  },
+  
+  // Resolve aliases for assets
+  resolve: {
+    alias: {
+      '@': '/src',
+      '@assets': '/src/assets'
+    }
   }
 })
