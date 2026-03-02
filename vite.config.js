@@ -9,6 +9,7 @@ export default defineConfig({
     allowedHosts: [
       'multi-device-sync-5.preview.emergentagent.com',
       'multi-device-sync-5.cluster-0.preview.emergentcf.cloud',
+      'multi-device-sync-5.cluster-3.preview.emergentcf.cloud',
       'localhost',
       '127.0.0.1'
     ],
