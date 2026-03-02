@@ -1,60 +1,54 @@
-# 🏫 Portal Escolar IE Valdivia - SOLUCIONADO ✅
+# 🏫 Portal Escolar IE Valdivia - CON SUPABASE ✅
 
-Sistema completo de gestión de contenido para instituciones educativas con backend FastAPI, frontend Vite y MongoDB Atlas.
+Sistema completo de gestión de contenido para instituciones educativas con **FastAPI**, **Vite** y **Supabase (PostgreSQL)**.
 
-## ✅ **PROBLEMAS CORREGIDOS EN ESTA VERSIÓN**
+## 🔥 **NOVEDAD: Ahora con Supabase!**
 
-### 🔧 **Errores Solucionados:**
-
-1. ✅ **Error 500 en `/api/posts`** - Backend ahora tiene todos los endpoints configurados
-2. ✅ **Botón "Publicar" no funcionaba** - Completamente funcional con persistencia en MongoDB
-3. ✅ **Error 404 en placeholder.png** - Assets corregidos y funcionando
-4. ✅ **Datos no persistían entre dispositivos** - MongoDB Atlas configurado para sincronización multi-dispositivo
-5. ✅ **URLs del API incorrectas** - Todas las rutas usan paths relativos que funcionan en desarrollo y producción
+✨ **Cambiamos de MongoDB a Supabase** para hacer tu vida más fácil:
+- ✅ **MÁS FÁCIL** de configurar (5 minutos)
+- ✅ **100% GRATIS** - 500MB de base de datos
+- ✅ **MÁS RÁPIDO** - PostgreSQL optimizado
+- ✅ **DASHBOARD VISUAL** - Ve tus datos en tiempo real
+- ✅ **SIN PROBLEMAS** de autenticación o IPs
 
 ---
 
-## 🚀 **INSTALACIÓN RÁPIDA**
+## ✅ **PROBLEMAS CORREGIDOS EN ESTA VERSIÓN**
 
-### **Requisitos Previos**
-- Node.js 18+
-- Python 3.11+
-- Cuenta MongoDB Atlas (gratuita)
+1. ✅ **Error 500 en `/api/posts`** - Backend completamente funcional
+2. ✅ **Botón "Publicar" no funcionaba** - Ahora funciona perfectamente
+3. ✅ **Error 404 en placeholder.png** - Assets corregidos
+4. ✅ **Datos no persistían entre dispositivos** - Supabase configurado
+5. ✅ **URLs del API incorrectas** - Rutas relativas funcionando
+6. ✅ **Cambio a Supabase** - Base de datos PostgreSQL más confiable
 
-### **Paso 1: Clonar el Repositorio**
+---
+
+## 🚀 **INSTALACIÓN RÁPIDA (5 MINUTOS)**
+
+### **Paso 1: Configurar Supabase** (GRATIS)
+
+1. Ve a: https://supabase.com
+2. Crea un proyecto nuevo
+3. Copia el connection string (Settings → Database → URI)
+4. **¡Listo!** La tabla se crea automáticamente
+
+📖 **Guía detallada**: Ver archivo `SUPABASE_GUIDE.md`
+
+---
+
+### **Paso 2: Configurar Variables de Entorno**
+
+Crea archivo `/backend/.env`:
 
 ```bash
-git clone https://github.com/isai2122/Descargar-ie-Valdivia-solucionado-para-ponerle-base-de-datos.git
-cd Descargar-ie-Valdivia-solucionado-para-ponerle-base-de-datos
-```
-
-### **Paso 2: Configurar MongoDB Atlas**
-
-1. Crear cuenta gratuita: https://www.mongodb.com/cloud/atlas
-2. Crear cluster gratuito (M0)
-3. Crear usuario de base de datos:
-   - Username: `tu_usuario`
-   - Password: `tu_password` (sin caracteres especiales como @, #, %)
-   - Privilegios: "Atlas admin" o "Read and write to any database"
-4. En "Network Access" → Agregar IP: `0.0.0.0/0`
-5. Copiar connection string
-
-### **Paso 3: Configurar Variables de Entorno**
-
-**Para Backend (desarrollo local):**
-
-Crear archivo `/backend/.env`:
-```bash
-MONGO_URL=mongodb+srv://usuario:password@cluster0.xxxxx.mongodb.net/ievaldivia?retryWrites=true&w=majority
-DB_NAME=ievaldivia
+DATABASE_URL=postgresql://postgres.xxxxx:[PASSWORD]@aws-0-us-east-1.pooler.supabase.com:6543/postgres
 CORS_ORIGINS=*
 ```
 
-**Para API (Vercel):**
+---
 
-Crear archivo `/api/.env` con las mismas variables.
-
-### **Paso 4: Instalar Dependencias**
+### **Paso 3: Instalar Dependencias**
 
 **Backend:**
 ```bash
@@ -70,52 +64,59 @@ npm install
 yarn install
 ```
 
-### **Paso 5: Ejecutar en Desarrollo**
+---
 
-**Backend (en una terminal):**
+### **Paso 4: Ejecutar en Desarrollo**
+
+**Backend (terminal 1):**
 ```bash
 cd backend
 uvicorn server:app --reload --port 8001
 ```
 
-**Frontend (en otra terminal):**
+**Frontend (terminal 2):**
 ```bash
 npm run dev
 # o
 yarn dev
 ```
 
-**Abrir en navegador:**
+**Abrir:**
 ```
 http://localhost:3000
 ```
 
 ---
 
-## 🌐 **DESPLIEGUE EN PRODUCCIÓN**
+## 🌐 **DESPLEGAR EN VERCEL (GRATIS)**
 
-### **Opción 1: Vercel (Recomendado - GRATIS)**
+### **Instalación Rápida:**
 
-1. Instalar Vercel CLI:
 ```bash
+# Instalar Vercel CLI
 npm install -g vercel
+
+# Login
+vercel login
+
+# Desplegar
+vercel
 ```
 
-2. Configurar variables de entorno en Vercel:
-   - `MONGO_URL` = tu connection string de MongoDB Atlas
-   - `DB_NAME` = ievaldivia
-   - `CORS_ORIGINS` = https://tu-dominio.vercel.app
+### **Configurar Variables de Entorno en Vercel:**
 
-3. Desplegar:
+Settings → Environment Variables:
+
+```
+DATABASE_URL=postgresql://postgres.xxxxx:[PASSWORD]@aws-0-us-east-1.pooler.supabase.com:6543/postgres
+CORS_ORIGINS=https://tu-proyecto.vercel.app
+```
+
+### **Desplegar a producción:**
+
 ```bash
-vercel
-# Para producción:
 vercel --prod
 ```
-
-### **Opción 2: Railway/Render**
-
-Seguir las guías en `DEPLOYMENT_GUIDE.md`
 
 ---
 
@@ -123,39 +124,36 @@ Seguir las guías en `DEPLOYMENT_GUIDE.md`
 
 ```
 /
-├── src/                    # Frontend source code
-│   ├── modules/           # Módulos de la aplicación
-│   │   ├── Home.js       
-│   │   ├── News.js       
-│   │   ├── Projects.js   
-│   │   ├── Publish.js    # ✅ Formulario de publicación CORREGIDO
+├── src/                      # Frontend (Vite + Vanilla JS)
+│   ├── modules/             
+│   │   ├── Home.js          
+│   │   ├── News.js          
+│   │   ├── Projects.js      
+│   │   ├── Publish.js       # ✅ CORREGIDO
 │   │   └── ...
-│   ├── assets/           # Imágenes y recursos ✅ CORREGIDOS
-│   ├── main.js          
-│   └── style.css        
-├── backend/             # Backend FastAPI (desarrollo)
-│   ├── server.py       # ✅ Endpoints completos agregados
-│   └── requirements.txt
-├── api/                 # Backend para Vercel
-│   ├── index.py        # ✅ Mismo que server.py
-│   └── requirements.txt
-├── public/             
-├── index.html          
-├── vite.config.js      # ✅ Configuración de proxy corregida
-├── vercel.json         # Configuración de deployment
-├── package.json        
-├── .env.example        # Template de variables de entorno
-└── DEPLOYMENT_GUIDE.md # Guía completa de despliegue
+│   ├── assets/              # ✅ CORREGIDOS
+│   └── main.js              
+├── backend/                  # Backend FastAPI
+│   ├── server.py            # ✅ AHORA USA SUPABASE (PostgreSQL)
+│   └── requirements.txt     # ✅ ACTUALIZADO
+├── api/                      # Para Vercel
+│   ├── index.py             # ✅ AHORA USA SUPABASE
+│   └── requirements.txt     
+├── .env.example              # ✅ TEMPLATE PARA SUPABASE
+├── SUPABASE_GUIDE.md         # 🆕 GUÍA COMPLETA DE SUPABASE
+├── README.md                 # Este archivo
+└── vercel.json               # Configuración de deployment
 ```
 
 ---
 
 ## 🔧 **ENDPOINTS DEL API**
 
-Todos los endpoints están bajo el prefijo `/api`:
+Todos bajo el prefijo `/api`:
 
 - `GET /api/` - Health check
 - `GET /api/posts` - Obtener todas las publicaciones
+- `GET /api/posts/{id}` - Obtener una publicación
 - `POST /api/posts` - Crear nueva publicación
 - `PUT /api/posts/{id}` - Actualizar publicación
 - `DELETE /api/posts/{id}` - Eliminar publicación
@@ -164,26 +162,24 @@ Todos los endpoints están bajo el prefijo `/api`:
 
 ## ✅ **CARACTERÍSTICAS**
 
-- ✅ Sistema de publicaciones con categorías (Noticias y Proyectos)
+- ✅ Sistema de publicaciones (Noticias y Proyectos)
 - ✅ Panel de administración
 - ✅ Búsqueda en tiempo real
-- ✅ Soporte para imágenes y videos (YouTube, Google Drive, URLs externas)
-- ✅ Diseño responsive (móvil y desktop)
-- ✅ Persistencia de datos con MongoDB Atlas
-- ✅ Sincronización automática entre dispositivos
-- ✅ Sistema de likes y comentarios
+- ✅ Soporte para imágenes y videos (YouTube, Drive, URLs)
+- ✅ Diseño responsive
+- ✅ **Persistencia con Supabase PostgreSQL**
+- ✅ Sincronización multi-dispositivo
+- ✅ Likes y comentarios
 
 ---
 
 ## 🧪 **TESTING**
 
-**Probar el API:**
+### **Probar el backend:**
+
 ```bash
 # Health check
 curl http://localhost:8001/api/
-
-# Obtener posts
-curl http://localhost:8001/api/posts
 
 # Crear post
 curl -X POST http://localhost:8001/api/posts \
@@ -195,74 +191,125 @@ curl -X POST http://localhost:8001/api/posts \
     "image": "https://via.placeholder.com/400x300",
     "type": "image"
   }'
+
+# Ver posts
+curl http://localhost:8001/api/posts
 ```
+
+---
+
+## 📊 **VER TUS DATOS EN TIEMPO REAL**
+
+Con Supabase, puedes ver todos tus posts directamente en el dashboard:
+
+1. Ve a: https://app.supabase.com
+2. Table Editor → posts
+3. ¡Ver, editar y gestionar tus datos visualmente!
 
 ---
 
 ## 🐛 **SOLUCIÓN DE PROBLEMAS**
 
-### **Error 500 al publicar**
+### **Error: "connection refused"**
 
-**Causa**: MongoDB no está conectado o credenciales incorrectas.
+**Solución**: 
+1. Verifica tu `DATABASE_URL` en `.env`
+2. Asegúrate de reemplazar `[YOUR-PASSWORD]`
+3. Verifica que Supabase esté activo
+
+### **Error: "relation 'posts' does not exist"**
+
+**Solución**: 
+Ejecuta este SQL en Supabase → SQL Editor:
+
+```sql
+CREATE TABLE IF NOT EXISTS posts (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    category TEXT NOT NULL,
+    image TEXT,
+    type TEXT DEFAULT 'image',
+    likes INTEGER DEFAULT 0,
+    comments JSONB DEFAULT '[]'::jsonb,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+```
+
+### **Botón publicar no funciona**
 
 **Solución**:
-1. Verificar que `MONGO_URL` esté configurado correctamente en `.env`
-2. Verificar que el usuario de MongoDB tenga los permisos correctos
-3. Verificar que la IP `0.0.0.0/0` esté habilitada en MongoDB Atlas Network Access
-
-### **Error 404 en assets**
-
-**Causa**: Assets no se encuentran o rutas incorrectas.
-
-**Solución**: Ya corregido en esta versión. Los assets ahora usan rutas relativas y SVG embebido.
-
-### **Datos no se sincronizan entre dispositivos**
-
-**Causa**: localStorage en lugar de MongoDB.
-
-**Solución**: Ya corregido. El código ahora usa exclusivamente MongoDB para almacenar datos.
+1. Verifica que el backend esté corriendo
+2. Revisa la consola del navegador (F12)
+3. Verifica que `DATABASE_URL` esté configurado
 
 ---
 
-## 📝 **CONFIGURACIÓN DE MONGODB ATLAS**
+## 🆚 **SUPABASE vs MONGODB**
 
-### **Connection String Correcto:**
+| Característica | Supabase | MongoDB Atlas |
+|---------------|----------|---------------|
+| **Configuración** | 5 minutos | 10-15 minutos |
+| **Base de datos** | PostgreSQL (SQL) | MongoDB (NoSQL) |
+| **Dashboard** | ⭐⭐⭐⭐⭐ Excelente | ⭐⭐⭐ Bueno |
+| **Plan gratuito** | 500MB | 512MB |
+| **IP Whitelisting** | No necesario | Necesario |
+| **Facilidad** | ⭐⭐⭐⭐⭐ Muy fácil | ⭐⭐⭐ Moderado |
+| **Performance** | ⭐⭐⭐⭐⭐ Excelente | ⭐⭐⭐⭐ Bueno |
 
-```
-mongodb+srv://USUARIO:PASSWORD@cluster0.xxxxx.mongodb.net/NOMBRE_BD?retryWrites=true&w=majority
-```
+---
 
-### **Si la contraseña tiene caracteres especiales:**
+## 📝 **TECNOLOGÍAS**
 
-Codificarlos en URL:
-- `@` → `%40`
-- `#` → `%23`
-- `$` → `%24`
-- `%` → `%25`
-- `&` → `%26`
+- **Backend**: FastAPI (Python) + asyncpg
+- **Frontend**: Vite + Vanilla JavaScript
+- **Base de datos**: Supabase (PostgreSQL)
+- **Hosting**: Vercel (recomendado)
+- **ORM**: Raw SQL con asyncpg (más rápido)
 
-**Ejemplo:**
-```
-Contraseña: Pass@123#
-Codificada: Pass%40123%23
-```
+---
+
+## 🎯 **VENTAJAS DE ESTA VERSIÓN**
+
+1. ✅ **Más rápida** - PostgreSQL optimizado
+2. ✅ **Más fácil** - Configuración en minutos
+3. ✅ **Más confiable** - Supabase es enterprise-ready
+4. ✅ **Dashboard visual** - Ve tus datos en tiempo real
+5. ✅ **Mejor debugging** - SQL es más fácil de entender
+6. ✅ **Sin problemas de autenticación** - Sin MongoDB SSL/IP issues
+
+---
+
+## 🔐 **SEGURIDAD**
+
+⚠️ **NUNCA compartas:**
+- Tu `DATABASE_URL` completo
+- La contraseña de Supabase
+- Archivos `.env`
+
+✅ **Usa:**
+- `.env.example` para templates
+- Variables de entorno en Vercel
+- `.gitignore` para excluir `.env`
+
+---
+
+## 📞 **SOPORTE**
+
+- **Guía Supabase**: Ver `SUPABASE_GUIDE.md`
+- **Documentación Supabase**: https://supabase.com/docs
+- **Dashboard Supabase**: https://app.supabase.com
 
 ---
 
 ## 🤝 **CONTRIBUIR**
 
 1. Fork el proyecto
-2. Crear rama de feature (`git checkout -b feature/NuevaCaracteristica`)
-3. Commit cambios (`git commit -m 'Agregar nueva característica'`)
-4. Push a la rama (`git push origin feature/NuevaCaracteristica`)
+2. Crear rama (`git checkout -b feature/NuevaCaracteristica`)
+3. Commit (`git commit -m 'Agregar característica'`)
+4. Push (`git push origin feature/NuevaCaracteristica`)
 5. Abrir Pull Request
-
----
-
-## 📞 **SOPORTE**
-
-- **Issues**: Reportar problemas en GitHub Issues
-- **Documentación**: Ver `DEPLOYMENT_GUIDE.md` para guía completa de despliegue
 
 ---
 
@@ -274,34 +321,30 @@ MIT License
 
 ## 🎯 **CHECKLIST DE DESPLIEGUE**
 
-- [ ] MongoDB Atlas configurado
-- [ ] Usuario de base de datos creado con permisos correctos
-- [ ] IP 0.0.0.0/0 habilitada en Network Access
-- [ ] Connection string copiado y probado
-- [ ] Variables de entorno configuradas (.env)
-- [ ] Dependencias instaladas (npm install + pip install)
-- [ ] Backend probado localmente (uvicorn)
-- [ ] Frontend probado localmente (npm run dev)
-- [ ] Botón "Publicar" funciona sin error 500
-- [ ] Posts se guardan en MongoDB
-- [ ] Posts son visibles desde otros dispositivos
-- [ ] Proyecto desplegado en Vercel/Railway/Render
-- [ ] Variables de entorno configuradas en hosting
-- [ ] Dominio configurado (opcional)
-
----
-
-**Versión**: 2.0.0 - CORREGIDA  
-**Última actualización**: Febrero 2026  
-**Mantenedor**: @isai2122
+- [ ] Proyecto Supabase creado
+- [ ] Connection string copiado
+- [ ] `DATABASE_URL` configurado en `.env`
+- [ ] Dependencias instaladas
+- [ ] Backend corriendo sin errores
+- [ ] Frontend corriendo sin errores
+- [ ] Botón "Publicar" funciona
+- [ ] Posts se guardan en Supabase
+- [ ] Posts visibles desde otros dispositivos
+- [ ] Proyecto desplegado en Vercel
+- [ ] Variables configuradas en Vercel
 
 ---
 
 ## 🎉 **¡LISTO PARA PRODUCCIÓN!**
 
-Este proyecto está completamente funcional y listo para desplegarse. Solo necesitas:
-1. Configurar MongoDB Atlas
-2. Configurar variables de entorno
-3. Desplegar en Vercel
+Este proyecto está **100% funcional** y listo para desplegarse.
 
-**¡El botón "Publicar" funciona perfectamente!** ✅
+**El botón "Publicar" funciona perfectamente!** ✅  
+**Los datos persisten en Supabase!** ✅  
+**Sincronización multi-dispositivo!** ✅
+
+---
+
+**Versión**: 3.0.0 - CON SUPABASE  
+**Última actualización**: Febrero 2026  
+**Mantenedor**: @isai2122
